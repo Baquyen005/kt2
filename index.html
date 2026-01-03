@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thêm Sản Phẩm Mới</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <div class="container-box">
+        <h3 class="mb-4">THÔNG TIN SẢN PHẨM</h3>
+        <form id="productForm">
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label for="productName" class="form-label form-label-required">Tên sản phẩm</label>
+                    <input type="text" class="form-control" id="productName" placeholder="Nhập tên sản phẩm">
+                    <div class="invalid-feedback" id="productNameError"></div>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label for="category" class="form-label form-label-required">Danh mục</label>
+                    <select class="form-select" id="category">
+                        <option value="">Chọn danh mục</option>
+                        <option value="Quần áo">Quần áo</option>
+                        <option value="Giày dép">Giày dép</option>
+                        <option value="Mũ">Mũ</option>
+                    </select>
+                    <div class="invalid-feedback" id="categoryError"></div>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-12 mb-3">
+                    <label for="productDescription" class="form-label form-label-required">Mô tả sản phẩm</label>
+                    <textarea class="form-control" id="productDescription" rows="3" placeholder="Nhập mô tả sản phẩm"></textarea>
+                    <div class="invalid-feedback" id="descriptionError"></div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <label for="productSKU" class="form-label form-label-required">Mã sản phẩm (SKU)</label>
+                    <input type="text" class="form-control" id="productSKU" placeholder="Nhập mã sản phẩm">
+                    <small class="form-text text-muted">Chỉ gồm A-Z, a-z, 0-9, không ký tự đặc biệt.</small>
+                    <div class="invalid-feedback" id="skuError"></div>
+                </div>
+            </div>
+
+            <h3 class="mb-4 mt-4">ẢNH SẢN PHẨM</h3>
+            <div class="row mb-3">
+                <div class="col-md-3">
+                    <div class="text-center mb-2">Ảnh chính</div>
+                    <div class="image-placeholder d-flex flex-column align-items-center justify-content-center" id="mainImagePlaceholder">
+                        <span class="plus-icon">+</span>
+                        <small>Thêm ảnh</small>
+                    </div>
+                    <input type="file" id="mainImageInput" class="d-none" accept="image/jpeg, image/png">
+                </div>
+                <div class="col-md-3">
+                    <div class="text-center mb-2">Ảnh nhỏ 1</div>
+                    <div class="image-placeholder d-flex flex-column align-items-center justify-content-center" id="subImagePlaceholder1">
+                        <span class="plus-icon">+</span>
+                        <small>Thêm ảnh</small>
+                    </div>
+                    <input type="file" id="subImageInput1" class="d-none" accept="image/jpeg, image/png">
+                </div>
+                <div class="col-md-3">
+                    <div class="text-center mb-2">Ảnh nhỏ 2</div>
+                    <div class="image-placeholder d-flex flex-column align-items-center justify-content-center" id="subImagePlaceholder2">
+                        <span class="plus-icon">+</span>
+                        <small>Thêm ảnh</small>
+                    </div>
+                    <input type="file" id="subImageInput2" class="d-none" accept="image/jpeg, image/png">
+                </div>
+                <div class="col-md-3">
+                    <div class="text-center mb-2">Ảnh nhỏ 3</div>
+                    <div class="image-placeholder d-flex flex-column align-items-center justify-content-center" id="subImagePlaceholder3">
+                        <span class="plus-icon">+</span>
+                        <small>Thêm ảnh</small>
+                    </div>
+                    <input type="file" id="subImageInput3" class="d-none" accept="image/jpeg, image/png">
+                </div>
+            </div>
+            <div class="invalid-feedback d-block dimension-error" id="imageError"></div>
+
+            <h3 class="mb-4 mt-4">GIÁ SẢN PHẨM</h3>
+            <div class="row mb-4">
+                <div class="col-md-6">
+                    <label for="originalPrice" class="form-label form-label-required">Giá gốc</label>
+                    <div class="input-group">
+                        <input type="text" class="form-control price-input" id="originalPrice" placeholder="VD: 1.000.000">
+                        <span class="input-group-text">đ</span>
+                    </div>
+                    <div class="invalid-feedback" id="originalPriceError"></div>
+                </div>
+                <div class="col-md-6">
+                    <label for="discountPrice" class="form-label">Giá khuyến mãi</label>
+                    <div class="input-group">
+                        <input type="text" class="form-control price-input" id="discountPrice" placeholder="VD: 990.000">
+                        <span class="input-group-text">đ</span>
+                    </div>
+                    <small class="form-text text-muted">Giá khuyến mãi phải nhỏ hơn giá gốc.</small>
+                    <div class="invalid-feedback" id="discountPriceError"></div>
+                </div>
+            </div>
+
+            <h3 class="mb-4">MÀU & SIZE</h3>
+            
+            <div class="mb-4" id="colorSection"> <label class="form-label">Thêm màu</label>
+                <div class="d-flex align-items-center mb-3">
+                    <input type="text" class="form-control me-2" id="colorInput" placeholder="Nhập tên màu">
+                    <button type="button" class="btn btn-primary" id="addColorBtn">Thêm màu</button>
+                </div>
+                <table class="table table-bordered" id="colorTable" style="display: none;">
+                    <thead>
+                        <tr>
+                            <th>Màu</th>
+                            <th>Số lượng</th>
+                            <th>Hành động</th>
+                        </tr>
+                    </thead>
+                    <tbody id="colorTableBody">
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="mb-5" id="sizeSection"> <label class="form-label">Thêm Size</label>
+                <div class="d-flex align-items-center mb-3">
+                    <input type="text" class="form-control me-2" id="sizeInput" placeholder="Nhập size (VD: S, M, L)">
+                    <button type="button" class="btn btn-primary" id="addSizeBtn">Thêm size</button>
+                </div>
+                
+                <table class="table table-bordered mt-3" id="sizeTable" style="display: none;">
+                    <thead>
+                        <tr>
+                            <th>Size</th>
+                            <th>Số lượng</th>
+                            <th>Hành động</th>
+                        </tr>
+                    </thead>
+                    <tbody id="sizeTableBody">
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="d-grid gap-2">
+                <button type="submit" class="btn btn-primary btn-lg" id="createProductBtn">Tạo Sản Phẩm</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div id="customToast" class="custom-toast">
+    <div id="toastMessage"></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
